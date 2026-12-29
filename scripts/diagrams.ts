@@ -7,10 +7,13 @@ import type { Game } from '../src/core/game.ts';
 import { layoutTree } from '../src/core/layout.ts';
 import { copyTree, deleteItem, findItem, inorder, insertItem, labelOf, levelOrder, postorder, preorder, toPreorderList } from '../src/core/tree.ts';
 import type { ItemNode, Traversal, Tree, TreeNode } from '../src/core/tree.ts';
-import { ask, item } from '../src/data/build.ts';
+import { item } from '../src/data/build.ts';
 import { openBrowser } from './browser.ts';
 
 const FOLDER = 'deliverables/diagrams';
+
+/** A question with a short id, so that the drawings can name it. */
+const ask = (id: string, text: string, yes: TreeNode, no: TreeNode): TreeNode => ({ kind: 'question', id, text, yes, no });
 
 type Look = 'plain' | 'path' | 'now' | 'wait' | 'new' | 'gone' | 'bad';
 type NodeLook = { look: Look; badge?: string };

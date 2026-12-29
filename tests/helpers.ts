@@ -1,6 +1,11 @@
 import type { Tree, TreeNode } from '../src/core/tree.ts';
 import { preorder } from '../src/core/tree.ts';
-import { ask, item } from '../src/data/build.ts';
+import { item } from '../src/data/build.ts';
+
+/** A question with an id that is easy to read in a test. */
+export function ask(id: string, text: string, yes: TreeNode, no: TreeNode): TreeNode {
+  return { kind: 'question', id, text, yes, no };
+}
 
 export function allNodes(tree: Tree): TreeNode[] {
   return preorder(tree).order;

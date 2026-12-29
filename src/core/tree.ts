@@ -42,9 +42,13 @@ export function labelOf(node: TreeNode): string {
   return node.kind === 'question' ? node.text : node.name;
 }
 
-/** "  Iron   MAN " and "iron man" must count as the same name. */
+/**
+ * "  Iron   MAN ", "iron-man" and "IronMan" must count as the same name, and "Pelé" the same as "Pele".
+ * NFD splits a letter from its accent. Then everything except letters (\p{L}) and numbers (\p{N}) is removed.
+ * This works for every alphabet, so Urdu names are kept too.
+ */
 export function normalise(text: string): string {
-  return text.trim().replace(/\s+/g, ' ').toLowerCase();
+  return text.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 }
 
 // ---------- Search by name: O(n) ----------
@@ -391,4 +395,14 @@ function checkNode(node: any, ids: Set<string>, names: Set<string>): SavedNode {
   }
 
   throw new Error('A node is neither a question nor an item.');
+}
+
+// ---------- Suggestions while typing a name: O(n) ----------
+
+/** Items whose name contains the typed text, so that "messi" suggests "Lionel Messi". */
+export function similarNames(tree: Tree, typed: string, limit: number): string[] {
+  const wanted = normalise(typed);
+  if (wanted.length < 3) return [];
+  const names = preorder(tree).order.flatMap((node) => (node.kind === 'item' ? [node.name] : []));
+  return names.filter((name) => normalise(name).includes(wanted)).slice(0, limit);
 }

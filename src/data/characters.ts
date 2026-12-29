@@ -1,95 +1,86 @@
-// characters.ts - the starting tree for the character game: 32 items, 31 questions.
+// characters.ts - joins the groups in the characters folder into one tree.
 //
 // Rules for the questions: every answer must be true and stay true.
-// For real people, ask only about public facts such as profession, country, sport or era.
+// For real people, ask only about public facts such as profession, country, sport, works or era.
 
 import type { Tree } from '../core/tree.ts';
-import { ask, item } from './build.ts';
+import { ask, numberQuestions, readOutline } from './build.ts';
+import { ANIME } from './characters/anime.ts';
+import { ANIMATED_FILMS, CARTOON_SERIES } from './characters/cartoons.ts';
+import { DC, MARVEL } from './characters/comics.ts';
+import { GAMES } from './characters/games.ts';
+import { PAKISTAN_CRICKET, PAKISTAN_MUSIC, PAKISTAN_OTHERS, PAKISTAN_OTHER_SPORT, PAKISTAN_SCREEN } from './characters/pakistan.ts';
+import { FILMS_AND_BOOKS, TV_SERIES, WIZARDS_AND_SPACE } from './characters/screen.ts';
+import { EXPLORERS_ARTISTS_THINKERS, RULERS, SCIENCE, TECHNOLOGY, WRITERS } from './characters/world-history.ts';
+import { FOOTBALL, OTHER_SPORTS, WORLD_CRICKET } from './characters/world-sport.ts';
+import { INDIAN_STARS, ONLINE_AND_TV, WORLD_FILM, WORLD_MUSIC } from './characters/world-stars.ts';
 
-// 13 people from Pakistan
-function pakistaniFigures() {
-  const sport = ask('c-pk-sport', 'Is your character known mainly for sport?',
-    ask('c-pk-cricket', 'Is your character known for playing cricket?',
-      ask('c-pk-bowler', 'Is your character known mainly as a bowler?',
-        item('Wasim Akram'),
-        item('Babar Azam')),
-      ask('c-pk-racket', 'Is your character known for a racket sport?',
-        item('Jahangir Khan'),
-        item('Arshad Nadeem'))),
-    ask('c-pk-singer', 'Is your character known mainly for singing?',
-      ask('c-pk-era', 'Was your character already famous before 1990?',
-        item('Nusrat Fateh Ali Khan'),
-        item('Atif Aslam')),
-      ask('c-pk-maula', 'Did your character play Maula Jatt in the 2022 film?',
-        item('Fawad Khan'),
-        item('Mahira Khan'))));
+function fictional() {
+  const drawn = ask('Is your character from an anime, or from Marvel or DC comics?',
+    ask('Is your character from Marvel or DC comics?',
+      ask('Is your character from Marvel?', readOutline(MARVEL), readOutline(DC)),
+      readOutline(ANIME)),
+    ask('Is your character best known from a video game?',
+      readOutline(GAMES),
+      ask('Is your character best known from a full-length animated film?',
+        readOutline(ANIMATED_FILMS),
+        readOutline(CARTOON_SERIES))));
 
-  const others = ask('c-pk-nobel', 'Did your character win a Nobel Prize?',
-    ask('c-pk-scientist', 'Is your character known as a scientist?',
-      item('Abdus Salam'),
-      item('Malala Yousafzai')),
-    ask('c-pk-poet', 'Is your character famous as a poet?',
-      item('Allama Iqbal'),
-      ask('c-pk-charity', 'Is your character known mainly for running a charity?',
-        item('Abdul Sattar Edhi'),
-        item('Muhammad Ali Jinnah'))));
+  const liveAction = ask('Is your character from Harry Potter, Star Wars or The Lord of the Rings?',
+    readOutline(WIZARDS_AND_SPACE),
+    ask('Is your character best known from a TV series?',
+      readOutline(TV_SERIES),
+      readOutline(FILMS_AND_BOOKS)));
 
-  return ask('c-pk-fame', 'Is your character known for sport or entertainment?', sport, others);
+  return ask('Does your character come from a comic, an animation or a video game?', drawn, liveAction);
 }
 
-// 10 characters from films, books and comics
-function fictionalCharacters() {
-  const superheroes = ask('c-marvel', 'Is your character from Marvel comics?',
-    ask('c-spider', 'Did your character get powers from a spider bite?',
-      item('Spider-Man'),
-      ask('c-wakanda', 'Is your character from the country of Wakanda?',
-        item('Black Panther'),
-        item('Iron Man'))),
-    ask('c-powers', 'Does your character have superhuman powers?',
-      ask('c-krypton', 'Was your character born on the planet Krypton?',
-        item('Superman'),
-        item('Wonder Woman')),
-      item('Batman')));
-
-  const others = ask('c-novelist', 'Was your character created by a novelist?',
-    ask('c-wizard', 'Is your character a wizard?',
-      item('Harry Potter'),
-      item('James Bond')),
-    ask('c-pirate', 'Is your character a pirate?',
-      item('Jack Sparrow'),
-      item('Darth Vader')));
-
-  return ask('c-superhero', 'Is your character a comic-book superhero?', superheroes, others);
+function fromPakistan() {
+  return ask('Is your character known mainly for sport?',
+    ask('Is your character a cricketer?',
+      readOutline(PAKISTAN_CRICKET),
+      readOutline(PAKISTAN_OTHER_SPORT)),
+    ask('Is your character known mainly for music, films, TV or online videos?',
+      ask('Is your character known mainly for music?',
+        readOutline(PAKISTAN_MUSIC),
+        readOutline(PAKISTAN_SCREEN)),
+      readOutline(PAKISTAN_OTHERS)));
 }
 
-// 9 athletes and celebrities from other countries
-function worldFigures() {
-  const athletes = ask('c-team', 'Is your character known for a team sport?',
-    ask('c-football', 'Is your character known for playing football (soccer)?',
-      ask('c-argentina', 'Did your character play football for Argentina?',
-        item('Lionel Messi'),
-        item('Cristiano Ronaldo')),
-      item('Virat Kohli')),
-    ask('c-tennis', 'Is your character known for playing tennis?',
-      item('Serena Williams'),
-      ask('c-sprinter', 'Is your character known for sprinting?',
-        item('Usain Bolt'),
-        item('Muhammad Ali (boxer)'))));
+function fromTheWorld() {
+  const sport = ask('Is your character a football (soccer) player or a cricketer?',
+    ask('Is your character a cricketer?',
+      readOutline(WORLD_CRICKET),
+      readOutline(FOOTBALL)),
+    readOutline(OTHER_SPORTS));
 
-  const celebrities = ask('c-singer', 'Is your character known mainly for singing?',
-    ask('c-era', 'Was your character already famous before 1990?',
-      item('Michael Jackson'),
-      item('Taylor Swift')),
-    item('Shah Rukh Khan'));
+  const stars = ask('Is your character known for Indian films or Indian music?',
+    readOutline(INDIAN_STARS),
+    ask('Is your character known mainly for music?',
+      readOutline(WORLD_MUSIC),
+      ask('Is your character known mainly for films?',
+        readOutline(WORLD_FILM),
+        readOutline(ONLINE_AND_TV))));
 
-  return ask('c-sport', 'Is your character known mainly for sport?', athletes, celebrities);
+  const history = ask('Is your character known for science, computers or a technology company?',
+    ask('Is your character known for computers or a technology company?',
+      readOutline(TECHNOLOGY),
+      readOutline(SCIENCE)),
+    ask('Is your character famous as a writer or a poet?',
+      readOutline(WRITERS),
+      ask('Was your character a ruler or a military leader?',
+        readOutline(RULERS),
+        readOutline(EXPLORERS_ARTISTS_THINKERS))));
+
+  return ask('Is your character known mainly for sport?',
+    sport,
+    ask('Is your character known mainly for music, films, TV or online videos?', stars, history));
 }
 
 /** Makes a new copy each time, because operations change the tree in place. */
 export function createCharacterTree(): Tree {
-  return {
-    root: ask('c-pakistan', 'Is your character a well-known figure of Pakistan?',
-      pakistaniFigures(),
-      ask('c-fictional', 'Is your character fictional?', fictionalCharacters(), worldFigures())),
-  };
+  const root = ask('Is your character fictional (not a real person)?',
+    fictional(),
+    ask('Is your character a well-known figure of Pakistan?', fromPakistan(), fromTheWorld()));
+  return numberQuestions(root, 'c');
 }

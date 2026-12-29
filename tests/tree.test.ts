@@ -1,20 +1,21 @@
 import { describe, expect, test } from 'vitest';
 import {
   copyTree, deleteItem, findItem, fromJson, inorder, insertItem, labelOf, levelOrder,
-  measure, postorder, preorder, toJson, toPreorderList,
+  measure, normalise, postorder, preorder, similarNames, toJson, toPreorderList,
 } from '../src/core/tree.ts';
 import type { PathStep, Traversal, Tree } from '../src/core/tree.ts';
 import { layoutTree } from '../src/core/layout.ts';
 import { createAttackTree } from '../src/data/attacks.ts';
-import { ask, item } from '../src/data/build.ts';
+import { item, readOutline } from '../src/data/build.ts';
 import { createCharacterTree } from '../src/data/characters.ts';
-import { allNodes, brokenRules, itemNames, sevenNodeTree } from './helpers.ts';
+import { allNodes, ask, brokenRules, itemNames, sevenNodeTree } from './helpers.ts';
 
 const startingTrees = [
-  { name: 'characters', create: createCharacterTree, items: 32, maxHeight: 7 },
-  { name: 'attacks', create: createAttackTree, items: 16, maxHeight: 6 },
+  { name: 'characters', create: createCharacterTree, items: 819, maxHeight: 14 },
+  { name: 'attacks', create: createAttackTree, items: 93, maxHeight: 10 },
 ];
 
+// The 32 characters and 16 attacks from the first version must stay in the trees.
 const CHARACTERS = [
   'Muhammad Ali Jinnah', 'Allama Iqbal', 'Abdul Sattar Edhi', 'Abdus Salam', 'Malala Yousafzai',
   'Nusrat Fateh Ali Khan', 'Atif Aslam', 'Fawad Khan', 'Mahira Khan', 'Babar Azam', 'Wasim Akram',
@@ -49,9 +50,36 @@ describe.each(startingTrees)('starting tree: $name', ({ create, items, maxHeight
   });
 });
 
-test('the trees hold exactly the items in the brief', () => {
-  expect(itemNames(createCharacterTree()).sort()).toEqual([...CHARACTERS].sort());
-  expect(itemNames(createAttackTree()).sort()).toEqual([...ATTACKS].sort());
+test('the trees still hold every item of the first version', () => {
+  expect(itemNames(createCharacterTree())).toEqual(expect.arrayContaining(CHARACTERS));
+  expect(itemNames(createAttackTree())).toEqual(expect.arrayContaining(ATTACKS));
+});
+
+test.each(startingTrees)('$name: no name is used twice, even with other spelling', ({ create }) => {
+  const names = itemNames(create()).map(normalise);
+  expect(new Set(names).size).toBe(names.length);
+  expect(names).not.toContain('');
+});
+
+test.each(startingTrees)('$name: no question is asked twice on one path', ({ create }) => {
+  const tree = create();
+  for (const name of itemNames(tree)) {
+    const texts = findItem(tree, name).path.map((step) => step.question.text);
+    expect(new Set(texts).size).toBe(texts.length);
+  }
+});
+
+describe('the list format of the starting data', () => {
+  test('a list becomes a tree: question, yes branch, no branch', () => {
+    const root = readOutline('Q1?\n  Q2?\n    A\n    B\n  C');
+    expect(preorder({ root }).order.map(labelOf)).toEqual(['Q1?', 'Q2?', 'A', 'B', 'C']);
+  });
+
+  test.each([
+    ['a missing child', 'Q1?\n  A', /ends too early/],
+    ['a line too many', 'Q1?\n  A\n  B\n  C', /after the end/],
+    ['a wrong indent', 'Q1?\n  A\n    B', /spaces/],
+  ])('%s is found', (_, text, message) => expect(() => readOutline(text)).toThrow(message));
 });
 
 test('every attack has a note with a first step and a source', () => {
@@ -71,11 +99,26 @@ describe('search', () => {
     expect(findItem(createCharacterTree(), '  iron   MAN ').item?.name).toBe('Iron Man');
   });
 
+  test('ignores accents and hyphens', () => {
+    expect(findItem(createCharacterTree(), 'pele').item?.name).toBe('Pelé');
+    expect(findItem(createCharacterTree(), 'spiderman').item?.name).toBe('Spider-Man');
+  });
+
+  test('keeps Urdu names apart', () => {
+    expect(normalise('عمران خان')).not.toBe('');
+    expect(normalise('عمران خان')).not.toBe(normalise('بابر اعظم'));
+  });
+
+  test('suggests full names for a part of a name', () => {
+    expect(similarNames(createCharacterTree(), 'messi', 5)).toEqual(['Lionel Messi']);
+    expect(similarNames(createCharacterTree(), 'me', 5)).toEqual([]); // too short to be useful
+  });
+
   test('visits all 2n - 1 nodes when the name is missing', () => {
     const { item: found, path, steps } = findItem(createCharacterTree(), 'Nobody');
     expect(found).toBeNull();
     expect(path).toEqual([]);
-    expect(steps.length).toBe(63);
+    expect(steps.length).toBe(2 * 819 - 1);
   });
 });
 
@@ -210,14 +253,23 @@ describe('layout', () => {
     expect(height).toBe(measure(tree.root).height);
   });
 
+  test('a closed question takes one row and counts the items below it', () => {
+    const { nodes, rows } = layoutTree(sevenNodeTree(), new Set(['q1', 'q3'])); // Q2 is closed
+    expect(nodes.map((placed) => [labelOf(placed.node), placed.row, placed.hidden]))
+      .toEqual([['Q2', 0, 2], ['Q1', 0.5, 0], ['C', 1, 0], ['Q3', 1.5, 0], ['D', 2, 0]]);
+    expect(rows).toBe(3);
+  });
+
   test('nodes in the same column are far enough apart for boxes two rows high', () => {
     const { nodes } = layoutTree(createCharacterTree());
-    for (const a of nodes) {
-      for (const b of nodes) {
-        if (a === b || a.depth !== b.depth) continue;
-        const halfHeights = (a.node.kind === 'question' ? 1 : 0.5) + (b.node.kind === 'question' ? 1 : 0.5);
-        expect(Math.abs(a.row - b.row)).toBeGreaterThanOrEqual(halfHeights);
+    const lowest = new Map<number, (typeof nodes)[number]>(); // the last node seen in each column, from top to bottom
+    for (const node of nodes) {
+      const above = lowest.get(node.depth);
+      if (above !== undefined) {
+        const halfHeights = (above.node.kind === 'question' ? 1 : 0.5) + (node.node.kind === 'question' ? 1 : 0.5);
+        expect(node.row - above.row).toBeGreaterThanOrEqual(halfHeights);
       }
+      lowest.set(node.depth, node);
     }
   });
 });

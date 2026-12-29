@@ -140,7 +140,7 @@ describe('learn', () => {
     const game = answerGuess(play(tree, ['yes', 'yes']), false);
     expect(learn(tree, game, { ...lesson, name: '  ' }).kind).toBe('invalid');
     expect(learn(tree, game, { ...lesson, question: '  ' }).kind).toBe('invalid');
-    expect(learn(tree, game, { ...lesson, question: 'q2' }).kind).toBe('invalid');
+    expect(learn(tree, game, { ...lesson, question: ' q2 ' }).kind).toBe('invalid');
     expect(learn(tree, startGame(tree), lesson).kind).toBe('invalid');
     expect(tree).toEqual(sevenNodeTree());
   });

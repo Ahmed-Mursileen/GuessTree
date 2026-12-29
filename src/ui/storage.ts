@@ -8,7 +8,10 @@ import { createCharacterTree } from '../data/characters.ts';
 
 export type Mode = 'characters' | 'attacks';
 
-const MAX_IMPORT_ITEMS = 500; // a bigger tree would be too slow to draw and replay
+const MAX_IMPORT_ITEMS = 2000; // a bigger tree would be too slow to draw and replay
+
+// The 2 was added when the starting trees grew, so that an old saved tree does not hide the new data.
+const storageKey = (mode: Mode) => `guesstree-2:${mode}`;
 
 export function originalTree(mode: Mode): Tree {
   return mode === 'characters' ? createCharacterTree() : createAttackTree();
@@ -17,7 +20,7 @@ export function originalTree(mode: Mode): Tree {
 /** Returns the saved tree, or the original tree with a warning when the saved one is damaged. */
 export function loadTree(mode: Mode): { tree: Tree; warning: string | null } {
   try {
-    const text = localStorage.getItem(`guesstree:${mode}`);
+    const text = localStorage.getItem(storageKey(mode));
     if (text !== null) return { tree: fromJson(text, mode), warning: null };
     return { tree: originalTree(mode), warning: null };
   } catch (error) {
@@ -29,7 +32,7 @@ export function loadTree(mode: Mode): { tree: Tree; warning: string | null } {
 /** Returns false when the browser refuses to save. */
 export function saveTree(mode: Mode, tree: Tree): boolean {
   try {
-    localStorage.setItem(`guesstree:${mode}`, toJson(tree, mode));
+    localStorage.setItem(storageKey(mode), toJson(tree, mode));
     return true;
   } catch {
     return false;

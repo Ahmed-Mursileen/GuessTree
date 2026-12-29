@@ -89,7 +89,7 @@ export function learn(tree: Tree, game: Game, lesson: Lesson): LearnResult {
   }
   const name = lesson.name.trim().replace(/\s+/g, ' ');
   const question = lesson.question.trim().replace(/\s+/g, ' ');
-  if (name === '') return { kind: 'invalid', message: 'Please type a name.' };
+  if (normalise(name) === '') return { kind: 'invalid', message: 'Please type a name.' };
 
   // Check for a duplicate first. This is a search, so it is O(n).
   const stored = findItem(tree, name);
@@ -97,7 +97,7 @@ export function learn(tree: Tree, game: Game, lesson: Lesson): LearnResult {
     return { kind: 'duplicate', item: stored.item, path: stored.path, conflict: findConflict(stored.path, game) };
   }
 
-  if (question === '') return { kind: 'invalid', message: 'Please type a yes/no question.' };
+  if (normalise(question) === '') return { kind: 'invalid', message: 'Please type a yes/no question.' };
   if (game.path.some((entry) => normalise(entry.question.text) === normalise(question))) {
     return { kind: 'invalid', message: 'That question is already on this path, so it cannot separate the two.' };
   }
