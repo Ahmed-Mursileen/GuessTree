@@ -127,6 +127,14 @@ describe('learn', () => {
     if (result.kind === 'added') expect(result.unconfirmed.map((question) => question.text)).toEqual(['Q1']);
   });
 
+  test('the same game cannot teach twice, because its link has already changed', () => {
+    const tree = sevenNodeTree();
+    const game = answerGuess(play(tree, ['yes', 'yes']), false);
+    expect(learn(tree, game, lesson).kind).toBe('added');
+    expect(learn(tree, game, { name: 'F', question: 'Is it F?', answer: 'yes' }).kind).toBe('invalid');
+    expect(itemNames(tree)).toEqual(['E', 'A', 'B', 'C', 'D']);
+  });
+
   test('blank text and a question already on the path are refused', () => {
     const tree = sevenNodeTree();
     const game = answerGuess(play(tree, ['yes', 'yes']), false);

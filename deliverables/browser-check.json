@@ -1,0 +1,177 @@
+[
+  {
+    "check": "32 items fit on 1920x1080 without scrolling",
+    "ok": true,
+    "seen": "32 items, overflow 0 x 0"
+  },
+  {
+    "check": "32 items also fit when the browser bars take 180 px",
+    "ok": true,
+    "seen": "overflow 0 x 0"
+  },
+  {
+    "check": "Normal guess reaches Iron Man",
+    "ok": true,
+    "seen": "Is it Iron Man?"
+  },
+  {
+    "check": "Saying yes wins the game",
+    "ok": true,
+    "seen": "Questions asked: 6Guesses: 1"
+  },
+  {
+    "check": "Two don't-knows put two branches on the stack",
+    "ok": true,
+    "seen": "Pending stack (2)"
+  },
+  {
+    "check": "It guesses Nusrat Fateh Ali Khan first",
+    "ok": true,
+    "seen": "Is it Nusrat Fateh Ali Khan?"
+  },
+  {
+    "check": "A rejected guess pops the newest branch",
+    "ok": true,
+    "seen": "Did your character win a Nobel Prize?"
+  },
+  {
+    "check": "Then it guesses Malala Yousafzai",
+    "ok": true,
+    "seen": "Is it Malala Yousafzai?"
+  },
+  {
+    "check": "And wins",
+    "ok": true,
+    "seen": "Questions asked: 7Guesses: 2"
+  },
+  {
+    "check": "A duplicate name shows the first different answer",
+    "ok": true,
+    "seen": "Iron Man is already in the tree Your first different answer was at “Is your character from Marvel comics?” The tree says Yes, you "
+  },
+  {
+    "check": "A duplicate is not inserted",
+    "ok": true,
+    "seen": "32 items"
+  },
+  {
+    "check": "It names the unconfirmed question",
+    "ok": true,
+    "seen": "Is your character a well-known figure of Pakistan?"
+  },
+  {
+    "check": "The new item is in the tree",
+    "ok": true,
+    "seen": "33 items"
+  },
+  {
+    "check": "The tree with 33 items still fits",
+    "ok": true,
+    "seen": "overflow 0 x 0"
+  },
+  {
+    "check": "The new item is still there after a reload",
+    "ok": true,
+    "seen": "33 items"
+  },
+  {
+    "check": "Search finds it",
+    "ok": true,
+    "seen": "Found after visiting 44 of 65 nodes."
+  },
+  {
+    "check": "Delete removes it",
+    "ok": true,
+    "seen": "Deleted. The tree now has 32 items and 31 questions."
+  },
+  {
+    "check": "The visited list still names the deleted nodes",
+    "ok": true,
+    "seen": "44 Sherlock Holmes, 43 A detective?"
+  },
+  {
+    "check": "The delete is kept after a reload",
+    "ok": true,
+    "seen": "32 items, 63 nodes saved"
+  },
+  {
+    "check": "Preorder plays all 63 nodes in the right order",
+    "ok": true,
+    "seen": "The tree was rebuilt from this list and is identical."
+  },
+  {
+    "check": "Inorder plays all 63 nodes in the right order",
+    "ok": true,
+    "seen": "This is the drawing read from top to bottom. It is not sorted by name."
+  },
+  {
+    "check": "Postorder plays all 63 nodes in the right order",
+    "ok": true,
+    "seen": "The root comes last: 32 items, height 6."
+  },
+  {
+    "check": "Level order plays all 63 nodes in the right order",
+    "ok": true,
+    "seen": "31 questions on 6 levels, the earliest first."
+  },
+  {
+    "check": "Triage reaches Ransomware",
+    "ok": true,
+    "seen": "Is it Ransomware?"
+  },
+  {
+    "check": "The first step and the source are shown",
+    "ok": true,
+    "seen": "note is visible"
+  },
+  {
+    "check": "Export makes a file",
+    "ok": true,
+    "seen": "guesstree-attacks.json"
+  },
+  {
+    "check": "A bad file is refused with a reason",
+    "ok": true,
+    "seen": "The file was not imported. This is not valid JSON."
+  },
+  {
+    "check": "The exported file can be imported",
+    "ok": true,
+    "seen": "no error shown"
+  },
+  {
+    "check": "Reset brings back 16 attacks",
+    "ok": true,
+    "seen": "16 items"
+  },
+  {
+    "check": "Keyboard focus shows the full text",
+    "ok": true,
+    "seen": "Do users get a certificate warning or the wrong site, while the real server looks healthy?"
+  },
+  {
+    "check": "A damaged saved tree falls back to the original",
+    "ok": true,
+    "seen": "The saved characters tree could not be read, so the original is shown. This is not valid JSON."
+  },
+  {
+    "check": "A tree with 92 items scrolls in its frame and follows the current node",
+    "ok": true,
+    "seen": "overflow 6757 x 1208"
+  },
+  {
+    "check": "Reduced motion turns transitions off",
+    "ok": true,
+    "seen": "transition-property: none"
+  },
+  {
+    "check": "No requests to other computers",
+    "ok": true,
+    "seen": "none"
+  },
+  {
+    "check": "No errors in the browser console",
+    "ok": true,
+    "seen": "none"
+  }
+]

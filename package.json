@@ -12,9 +12,11 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "facts": "node scripts/fact-table.ts"
+    "facts": "node scripts/fact-table.ts",
+    "check:browser": "node scripts/browser-check.ts"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

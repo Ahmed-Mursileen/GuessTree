@@ -34,7 +34,7 @@ function pakistaniFigures() {
         item('Abdul Sattar Edhi'),
         item('Muhammad Ali Jinnah'))));
 
-  return ask('c-pk-fame', 'Is your character known mainly for sport or entertainment?', sport, others);
+  return ask('c-pk-fame', 'Is your character known for sport or entertainment?', sport, others);
 }
 
 // 10 characters from films, books and comics

@@ -131,9 +131,13 @@ export function insertItem(
   const from = parent === null ? 'the root' : `the ${parent.branch} branch of "${parent.question.text}"`;
   const steps: Step[] = [
     { action: 'visit', nodeId: rejected.id, text: `Stop at the rejected leaf "${rejected.name}"`, waiting: [] },
-    { action: 'link', nodeId: question.id, text: `Point ${from} at the new question "${questionText}"`, waiting: [] },
-    { action: 'link', nodeId: question.yes.id, text: `Its yes child is "${labelOf(question.yes)}"`, waiting: [] },
-    { action: 'link', nodeId: question.no.id, text: `Its no child is "${labelOf(question.no)}"`, waiting: [] },
+    {
+      action: 'visit',
+      nodeId: rejected.id,
+      text: `Make the question "${questionText}" with yes child "${labelOf(question.yes)}" and no child "${labelOf(question.no)}"`,
+      waiting: [],
+    },
+    { action: 'link', nodeId: question.id, text: `Point ${from} at the new question`, waiting: [] },
   ];
   return { item, question, steps };
 }

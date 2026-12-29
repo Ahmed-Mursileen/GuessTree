@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  --color-ink: #14202b;
+  --color-muted: #465564;
+  --color-line: #b9c4ce;
+  --color-ground: #edf1f4;
+
+  /* the path that was taken */
+  --color-path: #0b5cad;
+  --color-path-soft: #dfecf9;
+
+  /* waiting in the stack or queue */
+  --color-wait: #a34a00;
+  --color-wait-soft: #fff1dc;
+
+  --color-good: #17663a;
+  --color-good-soft: #e2f3e8;
+  --color-bad: #a3201a;
+  --color-bad-soft: #fdeae8;
+}
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-path);
+    outline-offset: 2px;
+  }
+}
+
+/* People who ask their system for less motion get no transitions and no smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

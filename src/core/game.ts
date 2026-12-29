@@ -103,6 +103,13 @@ export function learn(tree: Tree, game: Game, lesson: Lesson): LearnResult {
   }
 
   const parent = game.path.length === 0 ? null : game.path[game.path.length - 1];
+
+  // The link we are about to change must still point at the rejected leaf.
+  const linked = parent === null ? tree.root : parent.question[parent.branch];
+  if (linked !== game.current) {
+    return { kind: 'invalid', message: 'The tree has changed since this game began. Please start a new game.' };
+  }
+
   const added = insertItem(tree, game.current, parent, { name, note: lesson.note?.trim() }, question, lesson.answer);
   const unconfirmed = game.path.filter((entry) => entry.answer === 'unknown').map((entry) => entry.question);
   return { kind: 'added', ...added, unconfirmed };
