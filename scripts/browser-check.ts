@@ -232,6 +232,13 @@ await page.reload();
 await page.getByTestId('tree').waitFor();
 check('A damaged saved tree falls back to the original', (await itemCount()) === 32 && (await page.getByRole('alert').isVisible()), (await page.getByRole('alert').innerText()).split('\n')[0]);
 
+// ---------- A small laptop window ----------
+await page.setViewportSize({ width: 1366, height: 768 });
+await page.locator('[data-node=c-pk-maula]').hover();
+const tip = (await page.getByRole('tooltip').boundingBox())!;
+check('The hover text stays inside a 1366x768 window', tip.x >= 0 && tip.x + tip.width <= 1366 && tip.y >= 0, `from ${Math.round(tip.x)} to ${Math.round(tip.x + tip.width)} px`);
+await page.setViewportSize({ width: 1920, height: 1080 });
+
 // ---------- A much bigger tree scrolls inside its own frame ----------
 const big = createCharacterTree();
 for (let number = 1; number <= 60; number++) {

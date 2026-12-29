@@ -1,0 +1,135 @@
+{
+  "characters": {
+    "items": 32,
+    "questions": 31,
+    "nodes": 63,
+    "height": 6,
+    "smallestHeight": 5,
+    "averageDepth": 5.125,
+    "depthCounts": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      20,
+      8
+    ],
+    "averageTree": 6.125,
+    "worstTree": 7,
+    "averageList": 16.5,
+    "worstList": 32,
+    "allUnknown": {
+      "questions": 31,
+      "guesses": 32,
+      "highestStack": 5
+    },
+    "searchAverageVisits": 34.59375,
+    "searchMissingVisits": 63
+  },
+  "attacks": {
+    "items": 16,
+    "questions": 15,
+    "nodes": 31,
+    "height": 5,
+    "smallestHeight": 4,
+    "averageDepth": 4.125,
+    "depthCounts": [
+      0,
+      0,
+      0,
+      2,
+      10,
+      4
+    ],
+    "averageTree": 5.125,
+    "worstTree": 6,
+    "averageList": 8.5,
+    "worstList": 16,
+    "allUnknown": {
+      "questions": 15,
+      "guesses": 16,
+      "highestStack": 4
+    },
+    "searchAverageVisits": 18,
+    "searchMissingVisits": 31
+  },
+  "ironMan": [
+    {
+      "question": "Is your character a well-known figure of Pakistan?",
+      "answer": "no",
+      "left": 19
+    },
+    {
+      "question": "Is your character fictional?",
+      "answer": "yes",
+      "left": 10
+    },
+    {
+      "question": "Is your character a comic-book superhero?",
+      "answer": "yes",
+      "left": 6
+    },
+    {
+      "question": "Is your character from Marvel comics?",
+      "answer": "yes",
+      "left": 3
+    },
+    {
+      "question": "Did your character get powers from a spider bite?",
+      "answer": "no",
+      "left": 2
+    },
+    {
+      "question": "Is your character from the country of Wakanda?",
+      "answer": "no",
+      "left": 1
+    }
+  ],
+  "ransomware": [
+    {
+      "question": "Is the main sign on a website, a login page or a connection to a site?",
+      "answer": "no",
+      "left": 8
+    },
+    {
+      "question": "Was an unknown program found running on a device?",
+      "answer": "yes",
+      "left": 5
+    },
+    {
+      "question": "Are files locked, or is the processor always busy?",
+      "answer": "yes",
+      "left": 2
+    },
+    {
+      "question": "Is there a demand for payment to unlock files?",
+      "answer": "yes",
+      "left": 1
+    }
+  ],
+  "afterTenLearned": {
+    "items": 42,
+    "height": 15,
+    "smallestHeight": 6,
+    "averageDepth": 6.642857142857143
+  },
+  "chain": {
+    "items": 32,
+    "height": 31,
+    "smallestHeight": 5,
+    "averageDepth": 16.46875
+  },
+  "rotation": {
+    "newRoot": "Is your character known for sport or entertainment?",
+    "neverAsked": 19
+  },
+  "tests": {
+    "passed": 63,
+    "total": 63
+  },
+  "browser": {
+    "passed": 36,
+    "total": 36
+  }
+}

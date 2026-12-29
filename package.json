@@ -13,7 +13,16 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "facts": "node scripts/fact-table.ts",
-    "check:browser": "node scripts/browser-check.ts"
+    "check:browser": "node scripts/browser-check.ts",
+    "results": "node scripts/results.ts",
+    "diagrams": "node scripts/diagrams.ts",
+    "report": "node scripts/report.ts",
+    "slides": "node scripts/slides.ts",
+    "viva": "node scripts/viva.ts",
+    "readme": "node scripts/readme.ts",
+    "documents": "npm run report && npm run slides && npm run viva && npm run readme",
+    "deliverables": "npm run build && npm run check:browser && npm run results && npm run diagrams && npm run documents",
+    "check:final": "node scripts/check-final.ts"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",

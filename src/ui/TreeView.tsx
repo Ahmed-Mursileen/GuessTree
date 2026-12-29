@@ -42,6 +42,7 @@ export function TreeView({ tree, marks, currentId, onInspect }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 1480, height: 980 });
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(0); // how far the drawing was scrolled when the hover text opened
 
   // Follow the size of the space we are given.
   useEffect(() => {
@@ -87,6 +88,7 @@ export function TreeView({ tree, marks, currentId, onInspect }: Props) {
 
   function inspect(node: TreeNode) {
     setActiveId(node.id);
+    setScrolled(frame.current?.scrollLeft ?? 0);
     onInspect(node);
   }
 
@@ -159,7 +161,7 @@ export function TreeView({ tree, marks, currentId, onInspect }: Props) {
           role="tooltip"
           className="pointer-events-none absolute z-10 w-max max-w-80 rounded bg-ink px-3 py-2 text-base text-white shadow-lg"
           style={{
-            left: Math.max(0, Math.min(left(active), width - 330)),
+            left: Math.max(0, Math.min(left(active), scrolled + size.width - 330)), // stay inside the frame
             ...(middle(active) > 110 ? { top: middle(active) - 34, transform: 'translateY(-100%)' } : { top: middle(active) + 34 }),
           }}
         >

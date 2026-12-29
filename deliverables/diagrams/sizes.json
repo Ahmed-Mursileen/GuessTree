@@ -1,0 +1,38 @@
+{
+  "structure": {
+    "width": 548,
+    "height": 308
+  },
+  "guess": {
+    "width": 1176,
+    "height": 308
+  },
+  "unknown": {
+    "width": 1176,
+    "height": 360
+  },
+  "learn": {
+    "width": 1310,
+    "height": 404
+  },
+  "delete": {
+    "width": 1310,
+    "height": 404
+  },
+  "search": {
+    "width": 1176,
+    "height": 308
+  },
+  "traversals": {
+    "width": 1124,
+    "height": 632
+  },
+  "save": {
+    "width": 1000,
+    "height": 308
+  },
+  "rotation": {
+    "width": 1176,
+    "height": 404
+  }
+}

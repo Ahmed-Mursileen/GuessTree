@@ -5,3 +5,4 @@ dist/
 # lock files that LibreOffice and Word leave next to open documents
 .~lock.*
 ~$*
+.vitest-results.json

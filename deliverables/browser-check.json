@@ -155,6 +155,11 @@
     "seen": "The saved characters tree could not be read, so the original is shown. This is not valid JSON."
   },
   {
+    "check": "The hover text stays inside a 1366x768 window",
+    "ok": true,
+    "seen": "from 1036 to 1356 px"
+  },
+  {
     "check": "A tree with 92 items scrolls in its frame and follows the current node",
     "ok": true,
     "seen": "overflow 6757 x 1208"

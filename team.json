@@ -1,0 +1,16 @@
+{
+  "project": "GuessTree",
+  "subtitle": "Identifying one item out of many with a binary decision tree",
+  "course": "Data Structures",
+  "courseCode": "[COURSE_CODE]",
+  "section": "[SECTION]",
+  "lecturer": "[LECTURER_NAME]",
+  "submissionDate": "[SUBMISSION_DATE]",
+  "members": [
+    { "name": "Ahmed Mursileen Baloch", "roll": "[ROLL_NO_1]", "contribution": "[CONTRIBUTION_1]" },
+    { "name": "Anbreen", "roll": "[ROLL_NO_2]", "contribution": "[CONTRIBUTION_2]" },
+    { "name": "Zaid Rizwan", "roll": "[ROLL_NO_3]", "contribution": "[CONTRIBUTION_3]" },
+    { "name": "Faraz", "roll": "[ROLL_NO_4]", "contribution": "[CONTRIBUTION_4]" },
+    { "name": "M Ahsan", "roll": "[ROLL_NO_5]", "contribution": "[CONTRIBUTION_5]" }
+  ]
+}
