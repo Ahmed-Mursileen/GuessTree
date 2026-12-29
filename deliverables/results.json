@@ -1,104 +1,142 @@
 {
   "characters": {
-    "items": 32,
-    "questions": 31,
-    "nodes": 63,
-    "height": 6,
-    "smallestHeight": 5,
-    "averageDepth": 5.125,
+    "items": 819,
+    "questions": 818,
+    "nodes": 1637,
+    "height": 14,
+    "smallestHeight": 10,
+    "averageDepth": 10.267399267399268,
     "depthCounts": [
       0,
       0,
       0,
       0,
-      4,
-      20,
-      8
+      0,
+      0,
+      0,
+      11,
+      62,
+      150,
+      260,
+      203,
+      82,
+      45,
+      6
     ],
-    "averageTree": 6.125,
-    "worstTree": 7,
-    "averageList": 16.5,
-    "worstList": 32,
+    "averageTree": 11.267399267399268,
+    "worstTree": 15,
+    "averageList": 410,
+    "worstList": 819,
     "allUnknown": {
-      "questions": 31,
-      "guesses": 32,
-      "highestStack": 5
+      "questions": 818,
+      "guesses": 819,
+      "highestStack": 10
     },
-    "searchAverageVisits": 34.59375,
-    "searchMissingVisits": 63
+    "searchAverageVisits": 823.4774114774115,
+    "searchMissingVisits": 1637
   },
   "attacks": {
-    "items": 16,
-    "questions": 15,
-    "nodes": 31,
-    "height": 5,
-    "smallestHeight": 4,
-    "averageDepth": 4.125,
+    "items": 93,
+    "questions": 92,
+    "nodes": 185,
+    "height": 10,
+    "smallestHeight": 7,
+    "averageDepth": 6.989247311827957,
     "depthCounts": [
       0,
       0,
       0,
-      2,
+      0,
+      0,
       10,
+      22,
+      32,
+      21,
+      4,
       4
     ],
-    "averageTree": 5.125,
-    "worstTree": 6,
-    "averageList": 8.5,
-    "worstList": 16,
+    "averageTree": 7.989247311827957,
+    "worstTree": 11,
+    "averageList": 47,
+    "worstList": 93,
     "allUnknown": {
-      "questions": 15,
-      "guesses": 16,
-      "highestStack": 4
+      "questions": 92,
+      "guesses": 93,
+      "highestStack": 6
     },
-    "searchAverageVisits": 18,
-    "searchMissingVisits": 31
+    "searchAverageVisits": 95.95698924731182,
+    "searchMissingVisits": 185
   },
   "ironMan": [
     {
-      "question": "Is your character a well-known figure of Pakistan?",
+      "question": "Is your character fictional (not a real person)?",
+      "answer": "yes",
+      "left": 331
+    },
+    {
+      "question": "Does your character come from a comic, an animation or a video game?",
+      "answer": "yes",
+      "left": 235
+    },
+    {
+      "question": "Is your character from an anime, or from Marvel or DC comics?",
+      "answer": "yes",
+      "left": 114
+    },
+    {
+      "question": "Is your character from Marvel or DC comics?",
+      "answer": "yes",
+      "left": 61
+    },
+    {
+      "question": "Is your character from Marvel?",
+      "answer": "yes",
+      "left": 38
+    },
+    {
+      "question": "Did your character appear in the film Avengers: Endgame?",
+      "answer": "yes",
+      "left": 22
+    },
+    {
+      "question": "Does your character come from another planet or world?",
       "answer": "no",
-      "left": 19
+      "left": 15
     },
     {
-      "question": "Is your character fictional?",
+      "question": "Was your character one of the Avengers in the first Avengers film (2012)?",
       "answer": "yes",
-      "left": 10
+      "left": 5
     },
     {
-      "question": "Is your character a comic-book superhero?",
+      "question": "Is your character a scientist or an inventor?",
       "answer": "yes",
-      "left": 6
-    },
-    {
-      "question": "Is your character from Marvel comics?",
-      "answer": "yes",
-      "left": 3
-    },
-    {
-      "question": "Did your character get powers from a spider bite?",
-      "answer": "no",
       "left": 2
     },
     {
-      "question": "Is your character from the country of Wakanda?",
+      "question": "Does your character turn into a green giant?",
       "answer": "no",
       "left": 1
     }
   ],
   "ransomware": [
     {
-      "question": "Is the main sign on a website, a login page or a connection to a site?",
+      "question": "Is the main sign on a website, an online account or the network?",
       "answer": "no",
-      "left": 8
+      "left": 44
     },
     {
-      "question": "Was an unknown program found running on a device?",
+      "question": "Was a harmful or unknown program found on a device?",
+      "answer": "yes",
+      "left": 20
+    },
+    {
+      "question": "Are files locked or destroyed, is the device very slow, or do adverts appear?",
       "answer": "yes",
       "left": 5
     },
     {
-      "question": "Are files locked, or is the processor always busy?",
+      "question": "Are files locked or destroyed?",
       "answer": "yes",
       "left": 2
     },
@@ -109,10 +147,10 @@
     }
   ],
   "afterTenLearned": {
-    "items": 42,
-    "height": 15,
-    "smallestHeight": 6,
-    "averageDepth": 6.642857142857143
+    "items": 829,
+    "height": 19,
+    "smallestHeight": 10,
+    "averageDepth": 10.330518697225573
   },
   "chain": {
     "items": 32,
@@ -121,15 +159,17 @@
     "averageDepth": 16.46875
   },
   "rotation": {
-    "newRoot": "Is your character known for sport or entertainment?",
-    "neverAsked": 19
+    "at": "Is your character a well-known figure of Pakistan?",
+    "risen": "Is your character known mainly for sport?",
+    "moved": 344,
+    "lost": 114
   },
   "tests": {
-    "passed": 63,
-    "total": 63
+    "passed": 75,
+    "total": 75
   },
   "browser": {
-    "passed": 36,
-    "total": 36
+    "passed": 49,
+    "total": 49
   }
 }

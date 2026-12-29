@@ -16,6 +16,9 @@ export type Team = {
 export const team: Team = JSON.parse(readFileSync('team.json', 'utf8'));
 export const results = JSON.parse(readFileSync('deliverables/results.json', 'utf8'));
 
+/** 669942 becomes 669,942. */
+export const big = (value: number) => Math.round(value).toLocaleString('en-GB');
+
 export const TEXT_WIDTH = 9026; // A4 with margins of one inch, in twentieths of a point
 const BODY = 'Calibri';
 const CODE = 'Courier New';

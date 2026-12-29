@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { analyse, playPerfectGame, playWorstGame } from '../src/core/analysis.ts';
 import { answerGuess, answerQuestion, learn, startGame } from '../src/core/game.ts';
 import { deleteItem, findItem, insertItem, measure, preorder } from '../src/core/tree.ts';
-import type { Tree } from '../src/core/tree.ts';
+import type { QuestionNode, Tree, TreeNode } from '../src/core/tree.ts';
 import { createAttackTree } from '../src/data/attacks.ts';
 import { item } from '../src/data/build.ts';
 import { createCharacterTree } from '../src/data/characters.ts';
@@ -70,16 +70,33 @@ function sizeOf(tree: Tree) {
   return { items, height, smallestHeight: Math.ceil(Math.log2(items)), averageDepth: totalDepth / items };
 }
 
-/** Rotates the root to the right, as an AVL tree would, and counts the items that are now in the wrong place. */
-function rotateRoot(tree: Tree) {
-  const oldRoot = tree.root;
-  if (oldRoot.kind !== 'question' || oldRoot.yes.kind !== 'question') throw new Error('The root cannot be rotated.');
-  const newRoot = oldRoot.yes;
-  const neverAsked = measure(oldRoot.no).items; // these items have no known answer to the new root's question
-  oldRoot.yes = newRoot.no;
-  newRoot.no = oldRoot;
-  tree.root = newRoot;
-  return { newRoot: newRoot.text, neverAsked };
+/**
+ * Rotates the question about Pakistan to the right, as an AVL tree would.
+ * The people from other countries then stand below the first question about people from Pakistan.
+ */
+function rotate(tree: Tree) {
+  const isPakistan = (node: TreeNode) => node.kind === 'question' && node.text.includes('figure of Pakistan');
+  const parent = preorder(tree).order.find((node) => node.kind === 'question' && (isPakistan(node.yes) || isPakistan(node.no))) as QuestionNode;
+  const side = isPakistan(parent.yes) ? 'yes' : 'no';
+  const old = parent[side] as QuestionNode;
+  const risen = old.yes as QuestionNode;
+  const world = old.no as QuestionNode;
+  if (world.text !== risen.text) throw new Error('Both sides must begin with the same question for this example.');
+
+  // The rotation: three links change.
+  old.yes = risen.no;
+  risen.no = old;
+  parent[side] = risen;
+
+  // Play every person from another country with true answers, and count who is no longer found.
+  // Their true answer to the risen question is known, because their own branch begins with the same question.
+  let lost = 0;
+  for (const answer of ['yes', 'no'] as const) {
+    for (const node of preorder({ root: world[answer] }).order) {
+      if (node.kind === 'item' && risen[answer] !== old) lost += 1;
+    }
+  }
+  return { at: old.text, risen: risen.text, moved: measure(world).items, lost };
 }
 
 // The numbers of the unit tests come from a real run of Vitest.
@@ -96,7 +113,7 @@ const results = {
   ransomware: candidatesLeft(createAttackTree(), 'Ransomware'),
   afterTenLearned: sizeOf(learnMany(createCharacterTree(), 10, 'Batman')),
   chain: sizeOf(learnMany({ root: item('Start') }, 31, 'Start')),
-  rotation: rotateRoot(createCharacterTree()),
+  rotation: rotate(createCharacterTree()),
   tests: { passed: tests.numPassedTests, total: tests.numTotalTests },
   browser: { passed: browserChecks.filter((check) => check.ok).length, total: browserChecks.length },
 };
@@ -104,9 +121,9 @@ const results = {
 // Undo test: learning an item and deleting it again gives back the tree we started with.
 const tree = createCharacterTree();
 const before = JSON.stringify(preorder(tree).order[0]);
-const { item: bond, path } = findItem(tree, 'James Bond');
-insertItem(tree, bond!, path[path.length - 1], { name: 'Sherlock Holmes' }, 'Is your character a detective?', 'yes');
-deleteItem(tree, 'Sherlock Holmes');
+const { item: hunt, path } = findItem(tree, 'Ethan Hunt');
+insertItem(tree, hunt!, path[path.length - 1], { name: 'Hercule Poirot' }, 'Is your character from Belgium?', 'yes');
+deleteItem(tree, 'Hercule Poirot');
 if (JSON.stringify(preorder(tree).order[0]) !== before) throw new Error('Learn then delete did not restore the tree.');
 
 mkdirSync('deliverables', { recursive: true });

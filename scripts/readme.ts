@@ -28,7 +28,7 @@ const FILES: [string, string][] = [
   ['src/core/game.ts', 'One guessing session: asking, guessing, won, learning'],
   ['src/core/layout.ts', 'The place of each node in the drawing'],
   ['src/core/analysis.ts', 'The numbers for the Analysis view'],
-  ['src/data/', 'The two starting trees'],
+  ['src/data/', 'The two starting trees, written as lists of questions and names'],
   ['src/ui/', 'The interface: three views, the tree drawing and saving'],
   ['tests/', 'The unit tests'],
   ['scripts/', 'The scripts that make the documents and check the app'],
@@ -75,11 +75,18 @@ ${table(['Command', 'What it does'], COMMANDS.map(([name, text]) => [`\`npm run 
 
 ${table(['Path', 'What it is'], FILES.map(([path, text]) => [`\`${path}\``, text]))}
 
+## Add your own items
+
+The easy way is to play and teach the app. To change the starting data, edit the lists in \`src/data/characters/\` or
+\`src/data/attacks/\`. A question ends with "?". Under it comes its yes branch and then its no branch, each two spaces deeper.
+Then run \`npm test\`, which finds a wrong list.
+
 ## Limits
 
 - One wrong yes/no answer leads to the wrong branch, and the game cannot recover from it.
 - Learning adds depth in one place, so the tree can become uneven.
 - The tree is kept in this browser only. Use Export JSON to keep a copy.
+- Some answers in the starting data may be wrong. \`docs/fact-check.md\` lists the ones we are unsure about.
 - The cyber attack helper is a study aid. It is not a real response plan.
 
 ## Team

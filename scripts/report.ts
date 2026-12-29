@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { TableOfContents } from 'docx';
 import type { FileChild } from 'docx';
-import { bullet, centred, code, excerpt, h1, h2, p, picture, results, space, table, tableCaption, team, writeDocument } from './docx-kit.ts';
+import { big, bullet, centred, code, excerpt, h1, h2, p, picture, results, space, table, tableCaption, team, writeDocument } from './docx-kit.ts';
 
 const DIAGRAMS = 'deliverables/diagrams';
 const SHOTS = 'deliverables/screenshots';
@@ -34,7 +34,7 @@ const problem: FileChild[] = [
   bullet('**Technical support.** A support agent asks “Is the light on?” or “Can other devices connect?”. Each answer removes some of the possible causes.'),
   bullet('**Guessing games.** In Akinator the player thinks of a character and the program asks questions until it makes a guess. A study of the game calls it a version of the “20 questions” game [2].'),
   p('Our project, GuessTree, is inspired by Akinator, but it is not a copy of it. Akinator accepts five answers: yes, no, don’t know, probably and probably not [2]. So it is not a plain yes/no tree. Its makers say that the algorithm is their own creation, and they keep it secret [1]. For this reason we do not say how it works inside.'),
-  p(`GuessTree uses one data structure, a binary decision tree, for two jobs. The first is a character game with ${characters.items} characters. The second is a triage helper that goes from symptoms to one of ${attacks.items} cyber attacks. Both run on the same code. Only the starting data is different.`),
+  p(`GuessTree uses one data structure, a binary decision tree, for two jobs. The first is a character game with ${characters.items} characters, from Pakistani cricketers to anime heroes. The second is a triage helper that goes from symptoms to one of ${attacks.items} cyber attacks. Both run on the same code. Only the starting data is different.`),
 ];
 
 const why: FileChild[] = [
@@ -46,13 +46,13 @@ const why: FileChild[] = [
   p('Because every question has two children, `n` items always need exactly `n - 1` questions, which gives `2n - 1` nodes. Our tests check this rule after every change. The **height** `h` is the number of questions on the longest path from the root to an item.'),
   p('This is not a binary search tree. In a binary search tree the left side holds smaller keys and the right side holds larger keys [6]. Our tree has no keys to compare. It is ordered by questions.'),
   h2('Each answer discards a whole branch'),
-  p(`After one answer, everything on the other side can be ignored. Table 1 shows a real run of our program in which the player is thinking of Iron Man. Six answers reduce ${characters.items} characters to one.`),
+  p(`After one answer, everything on the other side can be ignored. Table 1 shows a real run of our program in which the player is thinking of Iron Man. ${ironMan.length} answers reduce ${characters.items} characters to one.`),
   table(
     [['Question', 'Answer', 'Characters left'], ...ironMan.map((step: any) => [step.question, step.answer === 'yes' ? 'Yes' : 'No', String(step.left)])],
     [0.66, 0.14, 0.2], { numbers: [2] },
   ),
   tableCaption('Table 1. Characters that are still possible after each answer.'),
-  p(`There is also a limit. One yes/no question has two possible results, two questions have at most four, and \`k\` questions can separate at most \`2^k\` items. So ${characters.items} items need a height of at least ${characters.smallestHeight}. Our character tree has height ${characters.height}, one more than the minimum, because true facts do not always split a group into equal halves.`),
+  p(`There is also a limit. One yes/no question has two possible results, two questions have at most four, and \`k\` questions can separate at most \`2^k\` items. So ${characters.items} items need a height of at least ${characters.smallestHeight}. Our character tree has height ${characters.height}, which is ${characters.height - characters.smallestHeight} more than the minimum, because true facts do not always split a group into equal halves.`),
 ];
 
 const operations: FileChild[] = [
@@ -74,7 +74,7 @@ const operations: FileChild[] = [
   p('This runs when a guess is rejected and the stack is empty. The player gives the right item, a question that separates it from the rejected item, and the answer for the new item. We make a question node with the two items as children. Then the parent of the rejected leaf is pointed at the new question. If that leaf was the root, the root itself is changed.'),
   ...picture(`${DIAGRAMS}/learn.png`, 5.9, 'Figure 4. Learn: the rejected leaf is replaced by a question that holds both items.', 'Before: Bond is a leaf. After: the question Detective has Sherlock and Bond as children'),
   ...code(excerpt(TREE, 'const question: QuestionNode = {', 'parent.question[parent.branch] = question;') + '\n}'),
-  p('The relink changes one pointer, so it is **O(1)**. Before that, we check whether the name is already in the tree, ignoring capitals and extra spaces. This check is a search, so it is **O(n)**. If the item exists, nothing is inserted. The program shows its stored path and the first question where the player’s answer was different. If the path included a “don’t know”, the program lists the questions that are not confirmed for the new item.'),
+  p('The relink changes one pointer, so it is **O(1)**. Before that, we check whether the name is already in the tree, ignoring capitals, spaces, hyphens and accents. This check is a search, so it is **O(n)**. If the item exists, nothing is inserted. The program shows its stored path and the first question where the player’s answer was different. If the path included a “don’t know”, the program lists the questions that are not confirmed for the new item.'),
 
   h2('3.4 Search by name'),
   p('To find an item by its name we use a depth-first search. We visit a node, then its yes subtree, then its no subtree, and keep the current path as we go.'),
@@ -112,7 +112,7 @@ const operations: FileChild[] = [
   p('The tree is saved as its preorder list, and each entry is marked as a question or an item. This is enough to rebuild the tree. After a question we know that its yes subtree comes next and then its no subtree, and an item always ends a branch. A general binary tree would also need markers for missing children, but our questions never have missing children. Both directions are **O(n)**.'),
   ...picture(`${DIAGRAMS}/save.png`, 4.7, 'Figure 8. Save: the links are not stored, because the order of the list is enough.', 'A tree with seven nodes and its preorder list with seven entries'),
   ...code(excerpt(TREE, "if (saved.kind === 'item') return { ...saved };", "return { kind: 'question', id: saved.id")),
-  p('The tree is kept in the browser and can be exported to a JSON file and imported again. An imported file is checked first, and a damaged file is refused with a reason.'),
+  p('The tree is kept in the browser and can be exported to a JSON file and imported again. An imported file is checked first, and a damaged file is refused with a reason. Our starting data is written in the same way: each tree is a list of lines in preorder, and a line that ends with a question mark is a question.'),
 ];
 
 const outcome: FileChild[] = [
@@ -130,23 +130,24 @@ const outcome: FileChild[] = [
   ], [0.56, 0.22, 0.22], { numbers: [1, 2] }),
   tableCaption('Table 3. Results from the program. One full game was played for every item.'),
   p(`For the ${characters.items} characters the tree needs ${round(characters.averageTree)} questions on average and the list needs ${round(characters.averageList)}. The gap grows with \`n\`, because the list grows with \`n\` and an even tree grows with \`log2 n\`. For very few items the list can win: with the four items of Figure 1, the tree needs 3 questions and the list needs 2.5 on average.`),
-  ...picture(`${SHOTS}/play-characters-stack.png`, 5.4, 'Figure 9. The Play view after two “don’t know” answers. Two branches wait on the stack.', 'Screenshot of the Play view with the question panel, the pending stack and the tree'),
-  ...picture(`${SHOTS}/analysis-characters.png`, 5.4, 'Figure 10. The Analysis view. All numbers are worked out from the current tree.', 'Screenshot of the Analysis view with counts, bars and a table'),
   p(`**Testing.** All ${tests.total} unit tests pass. They cover every operation, and one of them runs 1,000 random sequences of inserts and deletes and checks the structure after every step. A second script uses the finished app in a real browser, and all ${browser.total} of its checks pass.`),
+  p(`A tree with ${characters.nodes} nodes does not fit on one screen. The app opens only the way to the current question and a few levels below it. Each closed branch is one box that shows how many items it holds.`),
+  ...picture(`${SHOTS}/play-characters-stack.png`, 5.1, 'Figure 9. The Play view after two “don’t know” answers. Every item is one leaf: green leaves are possible, yellow leaves wait on the stack, and fallen leaves are ruled out.', 'Screenshot of the Play view with the question panel, the pending stack and the tree'),
+  ...picture(`${SHOTS}/analysis-characters.png`, 5.1, 'Figure 10. The Analysis view during a race between the tree and the list.', 'Screenshot of the Analysis view with counts, bars and a table'),
 ];
 
 const limits: FileChild[] = [
   h1('5. Limitations, improvements and alternatives'),
   h2('Limitations'),
-  bullet('**One wrong answer cannot be repaired.** A wrong yes or no leads into the wrong branch, and the right item is no longer below the current node. If a player who thinks of Iron Man answers No to “Is your character from Marvel comics?”, no later answer can reach him.'),
+  bullet(`**One wrong answer cannot be repaired.** A wrong yes or no leads into the wrong branch, and the right item is no longer below the current node. If a player who thinks of Iron Man answers No to “${ironMan.find((step: any) => step.question.includes('from Marvel?')).question}”, no later answer can reach him.`),
   bullet(`**Learning can make the tree uneven.** New items are added below one leaf. When we taught ten items one after another in the same place, the height went from ${characters.height} to ${afterTenLearned.height}, although ${afterTenLearned.items} items need only ${afterTenLearned.smallestHeight}. In the worst case the height is \`n - 1\`. We built such a tree with ${chain.items} items: its height was ${chain.height} and it needed ${round(chain.averageDepth + 1)} questions on average, which is worse than the list.`),
-  bullet('**The answers must be facts.** Phrases such as “known mainly for” are a judgement, and two attacks can share a symptom. The attack helper is a study aid and not a replacement for a real response plan.'),
+  bullet('**The answers must be true.** We compared them with encyclopedia articles and marked the ones we are unsure about, but with this many items some mistakes may be left. Phrases such as “known mainly for” are a judgement, and two attacks can share a symptom. The attack helper is a study aid and not a replacement for a real response plan.'),
   h2('Why AVL rotations do not work here'),
   p('An AVL tree is a balanced binary search tree [6]. It repairs its balance with rotations, which change the depth of nodes but keep their relative order [6]. In a search tree this is safe, because only the order of the keys matters. In our tree a rotation moves items below a question that they were never asked.'),
   ...picture(`${DIAGRAMS}/rotation.png`, 5.2, 'Figure 11. After a rotation, a player who thinks of Messi truthfully answers Yes to “Sport?” and reaches Babar.', 'Before and after a right rotation at the root'),
-  p(`In our real character tree, one rotation at the root would put ${rotation.neverAsked} of the ${characters.items} characters below the question “${rotation.newRoot}”, and the tree has no stored answer to it for any of them.`),
+  p(`We tried this in our real tree with one rotation at “${rotation.at}”. It moved ${rotation.moved} characters from other countries below the first question for people from Pakistan, “${rotation.risen}”. ${rotation.lost} of them are athletes, so they truthfully answer Yes and end in the branch of Pakistani athletes, where they are not stored.`),
   h2('Improvements'),
-  bullet(`**Rebuild with the best question first.** We could choose the question that splits the items most evenly, then repeat this for each half. This is the idea of information gain, which is used to build decision trees from data [7]. It needs the answer of every item to every question. For our characters that is ${characters.items} × ${characters.questions} = ${characters.items * characters.questions} answers, but the tree stores only the answers on each item’s own path, which is ${Math.round(characters.averageDepth * characters.items)}. The missing answers would have to be collected first.`),
+  bullet(`**Rebuild with the best question first.** We could choose the question that splits the items most evenly, then repeat this for each half. This is the idea of information gain, which is used to build decision trees from data [7]. It needs the answer of every item to every question. For our characters that is ${characters.items} × ${characters.questions} = ${big(characters.items * characters.questions)} answers, but the tree stores only the answers on each item’s own path, which is ${big(characters.averageDepth * characters.items)}. The missing answers would have to be collected first.`),
   bullet('**Let the player go back.** A Back button would allow a wrong answer to be changed during the game. Our program does not have one yet.'),
   h2('Alternatives'),
   table([
@@ -179,10 +180,11 @@ const listing = (file: string): FileChild[] => [h2(file), ...code(readFileSync(f
 
 const appendix: FileChild[] = [
   h1('Appendix: program code', true),
-  p('This is the complete engine. The interface and the starting data are in the project folder.'),
+  p('This is the complete engine and the code that reads the starting data. The interface and the data itself are in the project folder.'),
   ...listing(TREE),
   ...listing(GAME),
   ...listing('src/core/layout.ts'),
+  ...listing('src/data/build.ts'),
 ];
 
 await writeDocument('deliverables/GuessTree-Report.docx', 'GuessTree report', [

@@ -3,7 +3,7 @@
 Identifying one item out of many with a binary decision tree. A Data Structures group project.
 
 The app asks yes/no questions and finds one item. It uses a binary decision tree in two ways:
-a character game with 32 characters, and a helper that goes from symptoms to one of 16 cyber attacks.
+a character game with 819 characters, and a helper that goes from symptoms to one of 93 cyber attacks.
 The game is inspired by Akinator. It is not connected to it and does not copy how it works.
 
 ## Run it
@@ -49,7 +49,7 @@ Then open the address that is printed. In the Play view, the keys Y, N and D ans
 | `src/core/game.ts` | One guessing session: asking, guessing, won, learning |
 | `src/core/layout.ts` | The place of each node in the drawing |
 | `src/core/analysis.ts` | The numbers for the Analysis view |
-| `src/data/` | The two starting trees |
+| `src/data/` | The two starting trees, written as lists of questions and names |
 | `src/ui/` | The interface: three views, the tree drawing and saving |
 | `tests/` | The unit tests |
 | `scripts/` | The scripts that make the documents and check the app |
@@ -57,11 +57,18 @@ Then open the address that is printed. In the Play view, the keys Y, N and D ans
 | `deliverables/` | Report, slides, viva sheet, screenshots, diagrams and numbers |
 | `team.json` | Names, roll numbers, contributions and course details |
 
+## Add your own items
+
+The easy way is to play and teach the app. To change the starting data, edit the lists in `src/data/characters/` or
+`src/data/attacks/`. A question ends with "?". Under it comes its yes branch and then its no branch, each two spaces deeper.
+Then run `npm test`, which finds a wrong list.
+
 ## Limits
 
 - One wrong yes/no answer leads to the wrong branch, and the game cannot recover from it.
 - Learning adds depth in one place, so the tree can become uneven.
 - The tree is kept in this browser only. Use Export JSON to keep a copy.
+- Some answers in the starting data may be wrong. `docs/fact-check.md` lists the ones we are unsure about.
 - The cyber attack helper is a study aid. It is not a real response plan.
 
 ## Team

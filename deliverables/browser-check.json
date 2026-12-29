@@ -192,12 +192,12 @@
   {
     "check": "\"Watch a round\" plays to the end by itself",
     "ok": true,
-    "seen": "I needed 12 questions. Going down a list, I would have asked 59."
+    "seen": "I needed 13 questions. Going down a list, I would have asked 760."
   },
   {
     "check": "The race ends for the tree and the list",
     "ok": true,
-    "seen": "12 questions and 258 questions"
+    "seen": "14 questions and 266 questions"
   },
   {
     "check": "The sound stays off after a reload",

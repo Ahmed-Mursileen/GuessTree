@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import JSZip from 'jszip';
 import PptxGenJSModule from 'pptxgenjs';
-import { results, team, writeZip } from './docx-kit.ts';
+import { big, results, team, writeZip } from './docx-kit.ts';
 
 // The package is CommonJS, so Node may put the class one level deeper.
 const PptxGenJS = ((PptxGenJSModule as any).default ?? PptxGenJSModule) as typeof PptxGenJSModule;
@@ -114,7 +114,7 @@ function slideTable(slide: Slide, rows: string[][], x: number, y: number, widths
 {
   const slide = contentSlide('The problem: find one item, without its name', `Sometimes we need one item out of many and we do not know its name. We can only ask yes or no questions. A security team sees symptoms, not the name of the attack. A support agent asks what works and what does not. In a guessing game we ask about a character. The simple way is to go down a list and ask "Is it this one?". For ${characters.items} items that takes ${round(characters.averageList)} questions on average. We want fewer. Our project is inspired by Akinator, but it is not a copy. Akinator accepts five answers and its makers keep the algorithm secret.`);
   slide.addText(round(characters.averageList), { x: LEFT, y: 1.75, w: 4.6, h: 1.9, fontSize: 115, bold: true, color: C.accent1, margin: 0, valign: 'middle', isTextBox: true, objectName: 'Average for a list' });
-  slide.addText(`questions on average to find one of ${characters.items} characters by asking “Is it X?” down a list`, { x: LEFT, y: 3.8, w: 4.4, h: 1.2, fontSize: 22, color: C.text1, margin: 0, valign: 'top', isTextBox: true, objectName: 'What the number means' });
+  slide.addText(`questions on average to find one of ${characters.items} characters by asking “Is it X?” down a list. Our tree needs ${round(characters.averageTree)}`, { x: LEFT, y: 3.8, w: 4.4, h: 1.2, fontSize: 22, color: C.text1, margin: 0, valign: 'top', isTextBox: true, objectName: 'What the number means' });
   const uses = [
     ['Incident triage', 'From symptoms to the name of the attack'],
     ['Technical support', 'From what works and what does not to the cause'],
@@ -142,11 +142,11 @@ function slideTable(slide: Slide, rows: string[][], x: number, y: number, widths
   const slide = contentSlide('Why it suits: each answer discards a branch', `This is a real run for Iron Man. We start with ${characters.items} characters. After each answer, one whole branch is gone, and after ${ironMan.length} answers only one character is left. In general, k yes or no questions can separate at most 2 to the power k items. So ${characters.items} items need a height of at least ${characters.smallestHeight}. Ours is ${characters.height}. On average the tree needs ${round(characters.averageTree)} questions, and this includes the final guess. The list needs ${round(characters.averageList)}. For the ${attacks.items} attacks it is ${round(attacks.averageTree)} against ${round(attacks.averageList)}.`);
   slide.addChart(pres.ChartType.bar, [{
     name: 'Characters left',
-    labels: ['Start', ...ironMan.map((_: unknown, index: number) => `Answer ${index + 1}`)],
+    labels: ['Start', ...ironMan.map((_: unknown, index: number) => String(index + 1))],
     values: [characters.items, ...ironMan.map((step: { left: number }) => step.left)],
   }], {
     x: LEFT, y: 1.45, w: 7.4, h: 5.3, barDir: 'col', barGapWidthPct: 90, chartColors: [THEME.accent1],
-    showTitle: true, title: 'Characters still possible (Iron Man)', titleFontFace: '+mn-lt', titleFontSize: 18, titleColor: THEME.dk1,
+    showTitle: true, title: 'Characters still possible after each answer (Iron Man)', titleFontFace: '+mn-lt', titleFontSize: 18, titleColor: THEME.dk1,
     showValue: true, dataLabelPosition: 'outEnd', dataLabelFontFace: '+mn-lt', dataLabelFontSize: 18, dataLabelFontBold: true, dataLabelColor: THEME.dk1,
     catAxisLabelFontFace: '+mn-lt', catAxisLabelFontSize: 14, catAxisLabelColor: THEME.dk2,
     valAxisHidden: true, valGridLine: { style: 'none' }, catGridLine: { style: 'none' }, showLegend: false,
@@ -198,13 +198,13 @@ function slideTable(slide: Slide, rows: string[][], x: number, y: number, widths
 
 // 9. Demo
 {
-  const slide = contentSlide('Live demo', 'Follow the demo script in the viva sheet. First a normal guess for Iron Man. Then a game with two "don\'t know" answers, and point at the stack. Then teach Sherlock Holmes, reload the page to show that he was kept, and delete him. Then play one traversal. Finally switch to cyber attacks and find ransomware. If something goes wrong, press Reset tree and start again. The app works without the internet.');
+  const slide = contentSlide('Live demo', 'Follow the demo script in the viva sheet. First a normal guess for Iron Man. Then a game with two "don\'t know" answers, and point at the stack. Then teach Hercule Poirot, reload the page to show that he was kept, and delete him. Then play one traversal, first on the small branch and then on the whole tree. Then switch to cyber attacks and find ransomware. Finally start the race in the Analysis view. If someone in the room names a person that we do not have, that is good: teach it. If something goes wrong, press Reset tree and start again. The app works without the internet.');
   image(slide, `${SHOTS}/play-characters-stack.png`, LEFT, 1.5, 8.9, 'The Play view with two branches on the stack');
   slide.addText(
-    ['Guess Iron Man', 'Two “don’t know” answers', 'Teach Sherlock Holmes', 'Reload, then delete him', 'Play a traversal', 'Find ransomware'].map((text, index, all) => ({
+    ['Guess Iron Man', 'Two “don’t know” answers', 'Teach Hercule Poirot', 'Reload, then delete him', 'Play a traversal', 'Find ransomware', 'Start the race'].map((text, index, all) => ({
       text, options: { bullet: { type: 'number' as const }, breakLine: index < all.length - 1 },
     })),
-    { x: 9.85, y: 1.5, w: 3.0, h: 4.6, fontSize: 20, color: C.text1, paraSpaceAfter: 14, margin: 0, valign: 'top', isTextBox: true, objectName: 'Demo steps' },
+    { x: 9.85, y: 1.5, w: 3.0, h: 5.0, fontSize: 20, color: C.text1, paraSpaceAfter: 14, margin: 0, valign: 'top', isTextBox: true, objectName: 'Demo steps' },
   );
 }
 
@@ -217,7 +217,7 @@ function slideTable(slide: Slide, rows: string[][], x: number, y: number, widths
   image(slide, `${DIAGRAMS}/rotation.png`, LEFT, 4.75, 5.9, 'A rotation puts Messi below a question he was never asked');
   slideTable(slide, [
     ['Instead', 'Gain', 'Cost'],
-    ['Rebuild with the best question first', 'An even tree', `Needs ${characters.items * characters.questions} answers. We store ${Math.round(characters.averageDepth * characters.items)}`],
+    ['Rebuild with the best question first', 'An even tree', `Needs ${big(characters.items * characters.questions)} answers. We store ${big(characters.averageDepth * characters.items)}`],
     ['Score every item', 'Accepts mistakes', 'O(n) after each question'],
     ['Hash table', 'Finds a name fast', 'Cannot choose a question'],
   ], 6.95, 1.55, [2.05, 1.65, 2.1], 1.05);
