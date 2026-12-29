@@ -1,118 +1,143 @@
 [
   {
-    "check": "32 items fit on 1920x1080 without scrolling",
+    "check": "The start screen shows the number of items",
     "ok": true,
-    "seen": "32 items, overflow 0 x 0"
+    "seen": "819 still possible 0 questions 0 guesses"
   },
   {
-    "check": "32 items also fit when the browser bars take 180 px",
-    "ok": true,
-    "seen": "overflow 0 x 0"
-  },
-  {
-    "check": "Normal guess reaches Iron Man",
+    "check": "A normal guess reaches Iron Man",
     "ok": true,
     "seen": "Is it Iron Man?"
   },
   {
     "check": "Saying yes wins the game",
     "ok": true,
-    "seen": "Questions asked: 6Guesses: 1"
+    "seen": "I needed 11 questions. Going down a list, I would have asked 9."
   },
   {
     "check": "Two don't-knows put two branches on the stack",
     "ok": true,
-    "seen": "Pending stack (2)"
+    "seen": "Pending stack (2) 2 (top) No branch of: Is your character a cricketer? 1 No branch of: Is your character a well-known figure of Pakistan?"
   },
   {
-    "check": "It guesses Nusrat Fateh Ali Khan first",
+    "check": "It guesses Wasim Akram",
     "ok": true,
-    "seen": "Is it Nusrat Fateh Ali Khan?"
+    "seen": "Is it Wasim Akram?"
   },
   {
     "check": "A rejected guess pops the newest branch",
     "ok": true,
-    "seen": "Did your character win a Nobel Prize?"
+    "seen": "Does your character's sport use a ball?"
   },
   {
-    "check": "Then it guesses Malala Yousafzai",
+    "check": "Then it guesses Arshad Nadeem",
     "ok": true,
-    "seen": "Is it Malala Yousafzai?"
+    "seen": "Is it Arshad Nadeem?"
   },
   {
-    "check": "And wins",
+    "check": "And it wins with the second guess",
     "ok": true,
-    "seen": "Questions asked: 7Guesses: 2"
+    "seen": "345 still possible 12 questions 2 guesses"
   },
   {
-    "check": "A duplicate name shows the first different answer",
+    "check": "Typing \"messi\" suggests Lionel Messi",
     "ok": true,
-    "seen": "Iron Man is already in the tree Your first different answer was at “Is your character from Marvel comics?” The tree says Yes, you "
+    "seen": "I already know: Lionel Messi"
+  },
+  {
+    "check": "A duplicate shows the first different answer",
+    "ok": true,
+    "seen": "Iron Man is already in the tree Your first different answer was at “Is your character from Marvel?” The tree says Yes, you said No. Play again Type another name"
   },
   {
     "check": "A duplicate is not inserted",
     "ok": true,
-    "seen": "32 items"
+    "seen": "nothing was saved"
+  },
+  {
+    "check": "The new item is saved",
+    "ok": true,
+    "seen": "820 items"
+  },
+  {
+    "check": "After a reload the new question is asked",
+    "ok": true,
+    "seen": "Is your character from Belgium?"
+  },
+  {
+    "check": "And Hercule Poirot is guessed",
+    "ok": true,
+    "seen": "Is it Hercule Poirot?"
   },
   {
     "check": "It names the unconfirmed question",
     "ok": true,
-    "seen": "Is your character a well-known figure of Pakistan?"
+    "seen": "You said “don’t know” here, so these answers are not confirmed for Test Person: Is your character from Harry Potter, Star Wars or The Lord of the Rings?"
   },
   {
-    "check": "The new item is in the tree",
+    "check": "Search finds Alan Turing",
     "ok": true,
-    "seen": "33 items"
+    "seen": "Found after visiting 1475 of 1637 nodes."
   },
   {
-    "check": "The tree with 33 items still fits",
+    "check": "Delete removes him",
     "ok": true,
-    "seen": "overflow 0 x 0"
+    "seen": "Deleted. The tree now has 818 items and 817 questions."
   },
   {
-    "check": "The new item is still there after a reload",
+    "check": "The visited list still names the deleted item",
     "ok": true,
-    "seen": "33 items"
-  },
-  {
-    "check": "Search finds it",
-    "ok": true,
-    "seen": "Found after visiting 44 of 65 nodes."
-  },
-  {
-    "check": "Delete removes it",
-    "ok": true,
-    "seen": "Deleted. The tree now has 32 items and 31 questions."
-  },
-  {
-    "check": "The visited list still names the deleted nodes",
-    "ok": true,
-    "seen": "44 Sherlock Holmes, 43 A detective?"
+    "seen": "1475 Alan Turing"
   },
   {
     "check": "The delete is kept after a reload",
     "ok": true,
-    "seen": "32 items, 63 nodes saved"
+    "seen": "818 still possible 0 questions 0 guesses"
   },
   {
-    "check": "Preorder plays all 63 nodes in the right order",
+    "check": "Then a search visits every node and finds nothing",
+    "ok": true,
+    "seen": "Not in the tree. All 1635 nodes were visited."
+  },
+  {
+    "check": "Preorder of the small branch plays all 13 nodes in the right order",
     "ok": true,
     "seen": "The tree was rebuilt from this list and is identical."
   },
   {
-    "check": "Inorder plays all 63 nodes in the right order",
+    "check": "Inorder of the small branch plays all 13 nodes in the right order",
     "ok": true,
     "seen": "This is the drawing read from top to bottom. It is not sorted by name."
   },
   {
-    "check": "Postorder plays all 63 nodes in the right order",
+    "check": "Postorder of the small branch plays all 13 nodes in the right order",
     "ok": true,
-    "seen": "The root comes last: 32 items, height 6."
+    "seen": "The root comes last: 7 items, height 3."
   },
   {
-    "check": "Level order plays all 63 nodes in the right order",
+    "check": "Level order of the small branch plays all 13 nodes in the right order",
     "ok": true,
-    "seen": "31 questions on 6 levels, the earliest first."
+    "seen": "6 questions on 3 levels, the earliest first."
+  },
+  {
+    "check": "Preorder of the whole tree ends at the right node",
+    "ok": true,
+    "seen": "1637 outputs. The tree was rebuilt from this list and is identical."
+  },
+  {
+    "check": "Inorder of the whole tree ends at the right node",
+    "ok": true,
+    "seen": "1637 outputs. This is the drawing read from top to bottom. It is not sorted by name."
+  },
+  {
+    "check": "Postorder of the whole tree ends at the right node",
+    "ok": true,
+    "seen": "1637 outputs. The root comes last: 819 items, height 14."
+  },
+  {
+    "check": "Level order of the whole tree ends at the right node",
+    "ok": true,
+    "seen": "1637 outputs. 818 questions on 14 levels, the earliest first."
   },
   {
     "check": "Triage reaches Ransomware",
@@ -132,7 +157,7 @@
   {
     "check": "A bad file is refused with a reason",
     "ok": true,
-    "seen": "The file was not imported. This is not valid JSON."
+    "seen": "The file was not imported. This is not valid JSON. Close"
   },
   {
     "check": "The exported file can be imported",
@@ -140,34 +165,74 @@
     "seen": "no error shown"
   },
   {
-    "check": "Reset brings back 16 attacks",
+    "check": "Reset brings back every attack",
     "ok": true,
-    "seen": "16 items"
+    "seen": "93 still possible 0 questions 0 guesses"
   },
   {
     "check": "Keyboard focus shows the full text",
     "ok": true,
-    "seen": "Do users get a certificate warning or the wrong site, while the real server looks healthy?"
+    "seen": "Is your character fictional (not a real person)?"
   },
   {
-    "check": "A damaged saved tree falls back to the original",
+    "check": "A click opens a closed question",
     "ok": true,
-    "seen": "The saved characters tree could not be read, so the original is shown. This is not valid JSON."
+    "seen": "15 then 17 nodes"
   },
   {
     "check": "The hover text stays inside a 1366x768 window",
     "ok": true,
-    "seen": "from 1036 to 1356 px"
+    "seen": "from 733 to 1053 px"
   },
   {
-    "check": "A tree with 92 items scrolls in its frame and follows the current node",
+    "check": "A small window has no sideways scrolling",
     "ok": true,
-    "seen": "overflow 6757 x 1208"
+    "seen": "1366 px wide"
   },
   {
-    "check": "Reduced motion turns transitions off",
+    "check": "\"Watch a round\" plays to the end by itself",
+    "ok": true,
+    "seen": "I needed 12 questions. Going down a list, I would have asked 59."
+  },
+  {
+    "check": "The race ends for the tree and the list",
+    "ok": true,
+    "seen": "12 questions and 258 questions"
+  },
+  {
+    "check": "The sound stays off after a reload",
+    "ok": true,
+    "seen": "Sound off"
+  },
+  {
+    "check": "A way of 70 questions scrolls in its frame and follows the current node",
+    "ok": true,
+    "seen": "overflow 4056 x 1239"
+  },
+  {
+    "check": "A damaged saved tree falls back to the original",
+    "ok": true,
+    "seen": "The saved characters tree could not be read, so the original is shown. This is not valid JSON. Close"
+  },
+  {
+    "check": "Reduced motion turns movement off",
     "ok": true,
     "seen": "transition-property: none"
+  },
+  {
+    "check": "12 long games (part 1) end at the right item and need no scrolling",
+    "ok": true,
+    "seen": "Groot, Ryomen Sukuna, Sid (Ice Age), Arya Stark, Saeed Anwar, Umera Ahmad, Vinícius Júnior, Drake, Zendaya, Engin Altan Düzyatan, Steve Jobs, Michelangelo"
+  },
+  {
+    "check": "11 long games (part 2) end at the right item and need no scrolling",
+    "ok": true,
+    "seen": "Green Goblin, Ghost (Call of Duty), Kim Possible, Dominic Toretto, Reshma, MS Dhoni, Shaquille O'Neal, Adele, Dwayne Johnson (The Rock), Timothée Chalamet, Alexander Grah"
+  },
+  {
+    "check": "11 long games (part 3) end at the right item and need no scrolling",
+    "ok": true,
+    "seen": "Cyborg, Ezio Auditore, Albus Dumbledore, E.T., Ayeza Khan, Sanath Jayasuriya, Shreya Ghoshal, Margot Robbie, Johnny Depp, Brad Pitt, Shah Jahan"
   },
   {
     "check": "No requests to other computers",

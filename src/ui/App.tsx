@@ -6,6 +6,7 @@ import type { Tree } from '../core/tree.ts';
 import { AnalysisView } from './AnalysisView.tsx';
 import { OperationsView } from './OperationsView.tsx';
 import { PlayView } from './PlayView.tsx';
+import { playSound, setSound, soundIsOn } from './sound.ts';
 import { exportTree, importTree, loadTree, originalTree, saveTree } from './storage.ts';
 import type { Mode } from './storage.ts';
 
@@ -23,6 +24,8 @@ export function App() {
   const [message, setMessage] = useState(start.characters.warning ?? start.attacks.warning);
   const [treeNumber, setTreeNumber] = useState(0); // goes up when the whole tree is replaced
   const [confirmReset, setConfirmReset] = useState(false);
+  const [found, setFound] = useState<Record<Mode, string[]>>({ characters: [], attacks: [] });
+  const [hasSound, setHasSound] = useState(soundIsOn);
   const fileInput = useRef<HTMLInputElement>(null);
 
   const tree = trees[mode];
@@ -59,12 +62,24 @@ export function App() {
   }
 
   const viewKey = `${mode}-${treeNumber}`; // a new key clears the replay of the old tree
-  const barButton = 'rounded-md border-2 border-white/50 px-3 py-1 text-base font-semibold hover:border-white';
+  const barButton = 'rounded-full bg-white/12 px-4 py-1.5 text-base font-semibold hover:bg-white/25';
+
+  function changeSound() {
+    setSound(!hasSound);
+    setHasSound(!hasSound);
+    playSound('answer'); // silent when the sound was just turned off
+  }
 
   return (
-    <div className="flex h-dvh flex-col bg-ground font-sans text-ink">
-      <header className="flex shrink-0 flex-wrap items-center gap-x-8 gap-y-2 bg-ink px-5 py-2.5 text-white [&_:focus-visible]:outline-white">
-        <h1 className="text-2xl font-bold">GuessTree</h1>
+    <div data-mode={mode} className="flex h-dvh flex-col bg-ground font-sans text-ink">
+      <header className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-2 bg-ink px-5 py-2.5 text-white [&_:focus-visible]:outline-white">
+        <h1 className="flex items-center gap-2 font-fun text-3xl font-semibold">
+          <svg viewBox="-12 -12 24 24" className="size-8" aria-hidden="true">
+            <path d="M 0 -11 Q 9.5 0 0 11 Q -9.5 0 0 -11 Z" className="fill-leaf-2" />
+            <path d="M 0 -6 V 11" className="stroke-ink stroke-2" />
+          </svg>
+          GuessTree
+        </h1>
         <Tabs label="Tree" options={MODES} value={mode} onChange={changeMode} />
         <Tabs label="View" options={VIEWS} value={view} onChange={setView} />
         <div className="ml-auto flex items-center gap-2">
@@ -76,6 +91,7 @@ export function App() {
             </>
           ) : (
             <>
+              <button type="button" className={barButton} onClick={changeSound} aria-pressed={hasSound}>Sound {hasSound ? 'on' : 'off'}</button>
               <button type="button" className={barButton} onClick={() => exportTree(mode, tree)}>Export JSON</button>
               <button type="button" className={barButton} onClick={() => fileInput.current?.click()}>Import JSON</button>
               <button type="button" className={barButton} onClick={() => setConfirmReset(true)}>Reset tree</button>
@@ -101,8 +117,8 @@ export function App() {
         </div>
       )}
 
-      <main className="flex min-h-0 flex-1 gap-px bg-line">
-        {view === 'play' && <PlayView key={viewKey} mode={mode} tree={tree} game={game} setGame={setGame} onTreeChange={() => treeChanged()} />}
+      <main className="flex min-h-0 flex-1 p-3">
+        {view === 'play' && <PlayView key={viewKey} mode={mode} tree={tree} game={game} setGame={setGame} found={found[mode]} onFound={(name) => setFound({ ...found, [mode]: [name, ...found[mode]] })} onTreeChange={() => treeChanged()} />}
         {view === 'operations' && <OperationsView key={viewKey} tree={tree} onTreeChange={() => treeChanged()} />}
         {view === 'analysis' && <AnalysisView key={viewKey} tree={tree} />}
       </main>
@@ -119,14 +135,14 @@ type TabsProps<Name extends string> = {
 
 function Tabs<Name extends string>({ label, options, value, onChange }: TabsProps<Name>) {
   return (
-    <div role="group" aria-label={label} className="flex rounded-md border-2 border-white/50">
+    <div role="group" aria-label={label} className="flex gap-1 rounded-full bg-white/12 p-1">
       {(Object.keys(options) as Name[]).map((name) => (
         <button
           key={name}
           type="button"
           aria-pressed={value === name}
           onClick={() => onChange(name)}
-          className={`px-4 py-1 text-lg font-semibold ${value === name ? 'bg-white text-ink' : 'text-white hover:bg-white/15'}`}
+          className={`rounded-full px-5 py-1 font-fun text-lg font-semibold ${value === name ? 'bg-sun text-ink' : 'text-white hover:bg-white/15'}`}
         >
           {options[name]}
         </button>

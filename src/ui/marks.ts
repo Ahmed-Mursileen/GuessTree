@@ -1,7 +1,6 @@
 // marks.ts - decides how each node looks, from the state of a game or of a replay.
 
 import type { Game } from '../core/game.ts';
-import { preorder } from '../core/tree.ts';
 import type { ItemNode, PathStep, Step, Tree, TreeNode } from '../core/tree.ts';
 import type { Mark } from './TreeView.tsx';
 
@@ -66,8 +65,8 @@ export function marksForLearning(step: Step, item: ItemNode): Marks {
 }
 
 /** Steps 0 to `index` of a traversal. Each output node shows its place in the output. */
-export function marksForTraversal(tree: Tree, steps: Step[], index: number): Marks {
-  const marks: Marks = new Map(preorder(tree).order.map((node) => [node.id, { tone: 'plain' }]));
+export function marksForTraversal(steps: Step[], index: number): Marks {
+  const marks: Marks = new Map();
   const step = steps[index];
   let place = 0;
 

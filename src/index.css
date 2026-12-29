@@ -1,26 +1,68 @@
 @import "tailwindcss";
 @import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/fredoka";
 
 @theme {
   --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-fun: "Fredoka Variable", system-ui, sans-serif;
 
-  --color-ink: #14202b;
-  --color-muted: #465564;
-  --color-line: #b9c4ce;
-  --color-ground: #edf1f4;
+  --color-ink: #17302b;
+  --color-muted: #48605a;
+  --color-line: #bfd3ca;
+  --color-ground: #e9f5ee;
+  --color-sky: #d8efff;
+  --color-soil: #b98d5c;
+  --color-sun: #ffc93c;
 
   /* the path that was taken */
-  --color-path: #0b5cad;
-  --color-path-soft: #dfecf9;
+  --color-path: #5a3fc0;
+  --color-path-soft: #ebe6fb;
 
   /* waiting in the stack or queue */
-  --color-wait: #a34a00;
-  --color-wait-soft: #fff1dc;
+  --color-wait: #9c4f00;
+  --color-wait-soft: #fff0cc;
 
-  --color-good: #17663a;
-  --color-good-soft: #e2f3e8;
-  --color-bad: #a3201a;
-  --color-bad-soft: #fdeae8;
+  --color-good: #17703f;
+  --color-good-soft: #dcf3e3;
+  --color-bad: #b8281f;
+  --color-bad-soft: #fde7e4;
+
+  /* the leaves of the big tree */
+  --color-leaf-1: #2f9a50;
+  --color-leaf-2: #52b45c;
+  --color-leaf-3: #1f7d47;
+  --color-leaf-out: #c9a578;
+
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  --animate-blink: blink 4.5s infinite;
+  --animate-sway: sway 5s ease-in-out infinite;
+  --animate-burst: burst 2.6s ease-in forwards;
+}
+
+/* The cyber attack mode has its own leaves, so that the two games look different. */
+[data-mode="attacks"] {
+  --color-leaf-1: #1c7fa6;
+  --color-leaf-2: #35a3b8;
+  --color-leaf-3: #2a5fa8;
+  --color-leaf-out: #a9a6b3;
+}
+
+@keyframes pop {
+  from { transform: scale(0.92); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50% { transform: rotate(0.8deg); }
+}
+@keyframes burst {
+  from { transform: translateY(-12vh) rotate(0deg); opacity: 1; }
+  80% { opacity: 1; }
+  to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
 }
 
 @layer base {
@@ -36,10 +78,11 @@
   }
 }
 
-/* People who ask their system for less motion get no transitions and no smooth scrolling. */
+/* People who ask their system for less motion get no movement at all. */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }
