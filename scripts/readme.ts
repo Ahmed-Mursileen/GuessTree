@@ -4,6 +4,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { results, team } from './docx-kit.ts';
 
+const REPOSITORY = 'https://github.com/Ahmed-Mursileen/GuessTree';
+
 const COMMANDS: [string, string][] = [
   ['dev', 'Start the app for development'],
   ['build', 'Check the types and build the app into `dist/`'],
@@ -55,15 +57,22 @@ The game is inspired by Akinator. It is not connected to it and does not copy ho
 
 ## Run it
 
-You need Node.js 22.18 or newer. The first command needs the internet. After that the app works offline.
+You need Git and Node.js 22.18 or newer (https://nodejs.org). We tested it on Linux. It should also run on Windows and Mac.
+The first and third commands need the internet. After that the app works offline.
 
 \`\`\`
+git clone ${REPOSITORY}.git
+cd GuessTree
 npm install
 npm run build
 npm run preview
 \`\`\`
 
 Then open the address that is printed. In the Play view, the keys Y, N and D answer the questions.
+
+The repository is private, so Git asks you to sign in to a GitHub account that was invited to it.
+Without Git, open the repository page, choose Code, then Download ZIP. Unzip it, open a terminal in that folder and start from \`npm install\`.
+On Windows, if PowerShell says that running scripts is disabled, use Command Prompt instead.
 
 ## Commands
 
